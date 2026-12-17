@@ -1,0 +1,13 @@
+{
+ "mode": "oracle",
+ "separation_px": 6,
+ "pca": true,
+ "subtract_background": true,
+ "com_refine": false,
+ "gauss_refine": true,
+ "percent_to_nn": 0.4,
+ "tol_A": 0.5,
+ "margin_A": 0.8,
+ "images": 1000,
+ "failed": []
+}

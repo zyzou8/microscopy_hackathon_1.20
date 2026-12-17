@@ -1,0 +1,31 @@
+method,level,n_gt,detection_rate,false_per_gt
+U-Net (5-fold CV),clean,8977,1.0000,0.0000
+U-Net (5-fold CV),N100,20641,1.0000,0.0000
+U-Net (5-fold CV),N316,40757,1.0000,0.0000
+U-Net (5-fold CV),N1000,19272,1.0000,0.0000
+U-Net (5-fold CV),T10,17930,1.0000,0.0000
+U-Net (5-fold CV),T20,17912,1.0000,0.0000
+U-Net (5-fold CV),T30,17968,1.0000,0.0000
+U-Net (5-fold CV),T40,17936,1.0000,0.0000
+U-Net (5-fold CV),T50,17901,1.0000,0.0000
+U-Net (5-fold CV),all,89647,1.0000,0.0000
+atomap,clean,8977,0.9150,0.0154
+atomap,N100,20641,0.9297,0.2793
+atomap,N316,40757,0.9237,0.1015
+atomap,N1000,19272,0.9197,0.0326
+atomap,T10,17930,0.9119,0.0445
+atomap,T20,17912,0.9303,0.0859
+atomap,T30,17968,0.9410,0.1313
+atomap,T40,17936,0.9163,0.1477
+atomap,T50,17901,0.9172,0.1857
+atomap,all,89647,0.9233,0.1190
+atomap (from true positions),clean,8977,0.9998,0.0000
+atomap (from true positions),N100,20641,1.0000,0.0000
+atomap (from true positions),N316,40757,1.0000,0.0000
+atomap (from true positions),N1000,19272,1.0000,0.0000
+atomap (from true positions),T10,17930,1.0000,0.0000
+atomap (from true positions),T20,17912,1.0000,0.0000
+atomap (from true positions),T30,17968,1.0000,0.0000
+atomap (from true positions),T40,17936,0.9999,0.0000
+atomap (from true positions),T50,17901,0.9999,0.0000
+atomap (from true positions),all,89647,1.0000,0.0000

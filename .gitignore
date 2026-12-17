@@ -1,0 +1,17 @@
+# Local Python packages and caches
+pylibs/
+__pycache__/
+*.pyc
+
+# Large or regenerable artifacts
+**/model.pt
+datasets_In2Se3/*/images/
+human_eval/*/
+In2Se3_runs/models/atomap/*/shards/
+jobs/big_test.tif
+
+# Scratch runs and logs
+cputest_runs/
+cputest.log
+check_cpu.log
+logs/
