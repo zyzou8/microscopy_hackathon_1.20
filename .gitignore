@@ -15,3 +15,4 @@ cputest_runs/
 cputest.log
 check_cpu.log
 logs/
+.DS_Store
