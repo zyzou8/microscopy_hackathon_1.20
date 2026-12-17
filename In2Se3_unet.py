@@ -566,6 +566,8 @@ def train_one(args, dataset, seed):
             if bad >= args.patience:
                 break
     minutes = (time.perf_counter() - t0) / 60
+    if best_state is None:
+        sys.exit(f"  {name} seed{seed}: validation loss never improved (last {vl}); no model saved")
     split = dict(seed=args.split_seed, val_frac=args.val_frac, test_frac=args.test_frac, fold=args.fold, n_folds=args.n_folds,
                  val_of_train=args.val_of_train if args.fold is not None else None, test_thickness=args.test_thickness, strata=info,
                  stratified_by="thickness_nominal_nm x group",

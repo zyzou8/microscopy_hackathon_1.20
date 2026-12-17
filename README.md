@@ -24,7 +24,7 @@ Quantitative measurement of interatomic distances in high-angle annular dark-fie
 
 ## Results
 
-Table 2 and Figure 2 summarize the errors over N = 1000 images (215,478 matched column pairs for the U-Net). The U-Net finds every column with no false detections and assigns each to its correct site. It is 3–14× more accurate than Atomap for every distance type, and its signed bias stays within ±0.05 pm (95% CI) for all distances.
+Table 2 and Figure 2 summarize the errors over N = 1000 images (215,478 pair distances for the U-Net). The U-Net finds every column with no false detections and assigns each to its correct site. It is 3–14× more accurate than Atomap for every distance type, and its signed bias stays within ±0.05 pm (95% CI) for all distances.
 
 Most of Atomap's error is a systematic bias (Table 1, Figure 2): its fits pull each outer Se column and its In neighbor toward each other, by about 4 pm and 1–2 pm, respectively. As a result, the outer Se–In spacings (L1–L2, L4–L5) come out about 5 pm too short and the vdW gap 7–9 pm too wide. Starting Atomap at the true positions removes its detection errors and reduces its spread 2–4×, but leaves the bias unchanged within 1.5 pm. The bias therefore comes from the fit itself: the single Gaussian fitted to each column also absorbs the probe tail of the brighter neighboring column. It appears at every dose and thickness (2.9–5.8 pm, largest at 10 nm; Figure 3), while the U-Net shows none and keeps ≈1 pm accuracy on unseen 50 nm specimens. In its standard workflow, Atomap also misses 7.7% of columns and returns 0.12 false peaks per true column.
 
