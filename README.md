@@ -2,44 +2,39 @@
 
 Microscopy Hackathon 3 · Challenge 1.20 · Dec 17, 2026
 
-Yuxi Zhang¹, Zhuoyang Zou¹ · ¹Penn State University, University Park, PA, USA · Corresponding author: yuxi@psu.edu
+Yuxi Zhang¹, Zhuoyang Zou²
+
+¹Department of Materials Science and Engineering, The Pennsylvania State University, University Park, PA 16802, USA  
+²Department of Computer Science and Engineering, The Pennsylvania State University, University Park, PA 16802, USA  
+Corresponding author: yuxi@psu.edu
+
+Two-page project summary: [`docs/summary_2page.pdf`](docs/summary_2page.pdf)
 
 ## Abstract
 
-Quantitative measurement of interatomic distances in high-angle annular dark-field (HAADF) STEM images underpins the analysis of strain, polarization and interlayer coupling in layered ferroelectrics such as In₂Se₃ [4], where the relevant structural changes amount to a few picometers. Conventional localization by per-column two-dimensional Gaussian fitting assumes that the intensity profile of each column is isolated. Within a quintuple layer (QL), closely spaced columns of different atomic number overlap, and the assumption fails. In this study, we benchmark a U-Net-based column localization against Atomap [1] Gaussian refinement on 1000 simulated HAADF-STEM images of β-In₂Se₃ [100] with known atomic positions, scoring both methods with the same Hungarian matching (0.5 Å tolerance) and distance evaluation. The U-Net detects all columns and measures in-plane, intra-QL and van der Waals (vdW) distances with a mean absolute error of 0.73–0.78 pm and no measurable bias. In contrast, Atomap Gaussian fitting displaces the outer Se columns by 4.1 pm toward their In neighbors, which shortens the Se–In spacings by about 5 pm and widens the vdW gap by 7.4 pm. Initializing Atomap at the ground-truth positions gives the same bias pattern. In QL materials, the error of per-column Gaussian fitting therefore comes mainly from overlapping neighbors, not from noise. U-Net localization offers an unbiased alternative to Gaussian fitting for picometer-scale distance metrology in quintuple-layer materials, with potential application to polarization mapping in van der Waals ferroelectrics.
+Quantitative measurement of interatomic distances in high-angle annular dark-field (HAADF) STEM images underpins the analysis of strain, polarization and interlayer coupling in layered ferroelectrics such as In₂Se₃ [1], where the relevant structural changes amount to a few picometers. Conventional localization by per-column two-dimensional Gaussian fitting assumes that the intensity profile of each column is isolated. Within a quintuple layer (QL), closely spaced columns of different atomic number overlap, and the assumption fails. In this study, we benchmark U-Net-based column localization against Atomap [2] Gaussian refinement on 1000 simulated HAADF-STEM images of β-In₂Se₃ [100] with known atomic positions, scoring both methods with the same Hungarian matching (0.5 Å tolerance) and distance evaluation. The U-Net detects all columns and measures in-plane, intra-QL and van der Waals (vdW) distances with a mean absolute error of 0.73–0.78 pm and no measurable bias. In contrast, Atomap Gaussian fitting displaces the outer Se columns by 4.1 pm toward their In neighbors, which shortens the Se–In spacings by about 5 pm and widens the vdW gap by 7.4 pm. Initializing Atomap at the ground-truth positions gives the same bias pattern. In QL materials, the error of per-column Gaussian fitting therefore comes mainly from overlapping neighbors, not from noise. U-Net localization offers an unbiased alternative to Gaussian fitting for picometer-scale distance metrology in QL materials, with potential application to polarization mapping in vdW ferroelectrics.
 
 ## Methods
 
 **Data.** We used the 1000 simulated HAADF-STEM images provided for Challenge 1.20 (abTEM multislice [3], β-In₂Se₃ [100], 256 × 256 px at 0.0992 Å px⁻¹, thickness 10–50 nm; 100 noise-free images and 900 with a dose of ≈100–1000 e⁻ px⁻¹), with the structural column positions as ground truth (Figure 1).
 
-**U-Net.** We adapted the challenge's SrTiO₃ U-Net example [2] (7.8 M parameters) to predict one Gaussian heatmap per site (In, outer Se, central Se), from which column positions are obtained by peak finding with sub-pixel refinement. Each image was evaluated by a model that had not seen it during training (stratified 5-fold cross-validation); a separate model trained on 10–40 nm was tested on all 50 nm images.
+**U-Net.** We adapted the challenge’s SrTiO₃ U-Net example [4] (7.8 M parameters) to predict one Gaussian heatmap per site (In, outer Se, central Se), from which column positions are obtained by peak finding with sub-pixel refinement. Each image was evaluated by a model that had not seen it during training (stratified 5-fold cross-validation); a separate model trained on 10–40 nm images was tested on all 50 nm images.
 
-**Atomap.** We applied the Atomap tutorial workflow [1] (peak finding, center-of-mass and 2D Gaussian refinement), in two configurations: the standard workflow, in which Atomap detects the columns itself, and a ground-truth-initialized variant, in which the refinement starts at the true column positions to isolate the bias of the fit itself.
+**Atomap.** We applied the Atomap tutorial workflow [2] (peak finding, center-of-mass and 2D Gaussian refinement), in two configurations: the standard workflow, in which Atomap detects the columns itself, and a ground-truth initialized variant, in which the refinement starts at the ground-truth column positions to isolate the bias of the fit itself.
 
-**Evaluation.** Predicted and true columns were paired one-to-one by Hungarian matching within 0.5 Å. In-plane, out-of-plane and vdW distances were computed in each image's layer frame. We report the mean absolute error ± s.d. and the signed bias with 95% confidence intervals from bootstrap resampling over images.
+**Evaluation.** Predicted and true columns were paired one-to-one by Hungarian matching within 0.5 Å. In-plane, out-of-plane and vdW distances were computed in each image’s layer frame. We report the mean absolute error ± s.d. and the signed bias with 95% confidence intervals from bootstrap resampling over images.
 
 ![Figure 1](figures/fig1_overview_layers.png)
 
-**Figure 1.** Left: simulated HAADF-STEM image of β-In₂Se₃ [100] (noise-free, 30 nm) with In (○), outer Se (△) and central Se (□) columns and the layers L1–L5 of one QL. Right: mean shift of each layer along c over all 1000 images (arrows magnified ×20) for Atomap started at the true positions and for the U-Net.
+**Figure 1.** Left: simulated HAADF-STEM image of β-In₂Se₃ [100] (noise-free, 30 nm) with In (○), outer Se (△) and central Se (□) columns and the layers L1–L5 of one QL. Right: mean shift of each layer along c over all 1000 images for ground-truth initialized Atomap and for the U-Net.
 
 ## Results
 
-Table 2 and Figure 2 summarize the errors over N = 1000 images (215,478 pair distances for the U-Net). The U-Net finds every column with no false detections and assigns each to its correct site. It is 3–14× more accurate than Atomap for every distance type, and its signed bias stays within ±0.05 pm (95% CI) for all distances.
+Table 1 and Figure 2 summarize the errors over N = 1000 images (215,478 matched column pairs for the U-Net). The U-Net finds every column with no false detections and assigns each to its correct site. It is 3–14× more accurate than Atomap for every distance type, and its signed bias stays within ±0.06 pm (95% CI) for all distances.
 
-Most of Atomap's error is a systematic bias (Table 1, Figure 2): its fits pull each outer Se column and its In neighbor toward each other, by about 4 pm and 1–2 pm, respectively. As a result, the outer Se–In spacings (L1–L2, L4–L5) come out about 5 pm too short and the vdW gap 7–9 pm too wide. Starting Atomap at the true positions removes its detection errors and reduces its spread 2–4×, but leaves the bias unchanged within 1.5 pm. The bias therefore comes from the fit itself: the single Gaussian fitted to each column also absorbs the probe tail of the brighter neighboring column. It appears at every dose and thickness (2.9–5.8 pm, largest at 10 nm; Figure 3), while the U-Net shows none and keeps ≈1 pm accuracy on unseen 50 nm specimens. In its standard workflow, Atomap also misses 7.7% of columns and returns 0.12 false peaks per true column.
+Most of Atomap’s error is a systematic bias (Table 2, Figure 2): its fits pull each outer Se column and its In neighbor toward each other, by about 4 pm and up to 2 pm, respectively. As a result, the outer Se–In spacings (L1–L2, L4–L5) come out about 5 pm too short and the vdW gap 7–9 pm too wide. Initializing Atomap at the ground-truth positions removes its detection errors and reduces its spread 2–4×, but leaves the bias unchanged within 1.5 pm. The bias therefore comes from the fit itself: the single Gaussian fitted to each column also absorbs the probe tail of its closely spaced neighbor. The outer Se shift appears at every dose and thickness (2.9–5.8 pm, largest at 10 nm), while the U-Net shows none and keeps ≈1 pm accuracy on unseen 50 nm specimens. In its standard workflow, Atomap also misses 7.7% of columns and returns 0.12 false peaks per true column.
 
-**Table 1.** Systematic bias over all 1000 images: the mean signed error of each column shift and spacing (positive = shift in the direction named, or spacing too long). Table 2 gives the size of the errors.
-
-| Systematic bias (pm): mean signed error | U-Net | Atomap (ground-truth initialized) | Atomap (standard workflow) |
-| --- | --- | --- | --- |
-| Outer Se shift toward In | 0.00 | +4.40 | +4.08 |
-| In shift toward outer Se, L2 | +0.02 | +1.08 | +1.94 |
-| In shift toward outer Se, L4 | −0.03 | +0.76 | +1.41 |
-| L1–L2 spacing | −0.01 | −5.42 | −5.65 |
-| L4–L5 spacing | +0.04 | −4.81 | −4.74 |
-| vdW gap | +0.02 | +8.85 | +7.38 |
-
-**Table 2.** Detection and absolute distance errors over all 1000 images.
+**Table 1.** Detection and absolute distance errors over all 1000 images.
 
 | Metric (all 1000 images) | U-Net | Atomap (ground-truth initialized) | Atomap (standard workflow) |
 | --- | --- | --- | --- |
@@ -53,24 +48,35 @@ Most of Atomap's error is a systematic bias (Table 1, Figure 2): its fits pull e
 | L4–L5 spacing (In–outer Se) | 0.74 ± 0.70 | 5.26 ± 4.31 | 8.59 ± 9.24 |
 | vdW gap | 0.77 ± 0.70 | 9.05 ± 7.41 | 10.70 ± 10.59 |
 
+**Table 2.** Systematic bias over all 1000 images: the mean signed error of each column shift and spacing (positive = shift in the direction named, or spacing too long). Table 1 gives the size of the errors.
+
+| Systematic bias (pm): mean signed error | U-Net | Atomap (ground-truth initialized) | Atomap (standard workflow) |
+| --- | --- | --- | --- |
+| Outer Se (L1) shift toward In | 0.00 | +4.57 | +4.26 |
+| In shift toward outer Se, L2 | +0.02 | +1.08 | +1.94 |
+| Central Se (L3) shift along c | +0.03 | +0.64 | +0.84 |
+| In shift toward outer Se, L4 | −0.03 | +0.76 | +1.41 |
+| Outer Se (L5) shift toward In | −0.01 | +4.23 | +3.89 |
+| L1–L2 spacing | −0.01 | −5.42 | −5.65 |
+| L4–L5 spacing | +0.04 | −4.81 | −4.74 |
+| vdW gap | +0.02 | +8.85 | +7.38 |
+
 ![Figure 2](figures/fig2_distance_errors_box.png)
 
 **Figure 2.** Signed distance errors over all 1000 images. For each pair of matched columns, error = distance between the two predicted positions − distance between their true positions, measured along the layer for in-plane and along c for L1–L2 … L4–L5 and the vdW gap. Box = middle 50% of pair errors, line = mean, whiskers = 5th–95th percentile of all pairs; dots = 400 randomly sampled pairs per box (28 of the 7,200 dots, all from Atomap, lie beyond −40 to +45 pm and are not shown). Atomap shortens the outer Se–In spacings and widens the vdW gap; the U-Net stays centered on zero.
 
-![Figure 3](figures/fig3_outerSe_pull.png)
-
-**Figure 3.** Mean shift of the outer Se columns (L1, L5) toward their In neighbor versus dose (left) and specimen thickness (right), with 95% bootstrap confidence intervals. Atomap's bias appears at every dose and thickness; the U-Net stays at zero.
-
 ## Limitations and outlook
 
-This proof-of-concept is restricted to a single, defect-free simulated structure. Because all images derive from one β-In₂Se₃ unit cell, the column labels are affine transforms of a rigid lattice; the U-Net's precision, up to 18× below the single-column Cramér–Rao estimate, together with positively correlated errors of neighboring columns (r = 0.48), indicates that the network exploits this lattice prior. Its accuracy is therefore not yet established for other crystal structures, such as α-In₂Se₃ or Bi₂Te₃. The same holds for crystals with vacancies, dopants, stacking faults, strain or polar domain walls, where columns leave the ideal lattice, and for experimental images with drift, scan distortion and specimen tilt. Atomap was evaluated with its default single-Gaussian refinement; joint fitting of neighboring columns [5] may reduce its bias. Before the method is applied to real materials, it should be tested on images with known local displacements, on other quintuple-layer compounds and on experimental data.
+This proof of concept uses a single defect-free simulated structure. The U-Net’s precision, up to 18× below the single-column Cramér–Rao estimate, and the correlated errors of neighboring columns (r = 0.48) suggest that it exploits the rigid lattice, so its accuracy on other structures, defects and experimental images is not yet established. Atomap used its default single-Gaussian refinement; joint fitting of neighboring columns [5] may reduce its bias. Once validated on experimental images, U-Net localization could enable unbiased picometer-scale mapping of polarization and strain in vdW ferroelectrics. Our open code, trained models and test set could also serve as a benchmark against which new column-localization methods for QL materials can be tested.
+
+**Code and data availability.** Training and inference code, the Atomap evaluation, the shared distance-scoring code and per-column results: this repository (per-column results in [`per_column_results/`](per_column_results/)).
 
 ## References
 
-1. Nord, M. et al. Atomap: a new software tool for the automated analysis of atomic resolution images using two-dimensional Gaussian fitting. *Adv. Struct. Chem. Imaging* 3, 9 (2017).
-2. Ronneberger, O., Fischer, P. & Brox, T. U-Net: convolutional networks for biomedical image segmentation. *MICCAI 2015*, LNCS 9351, 234–241 (2015).
+1. Ding, W. et al. Prediction of intrinsic two-dimensional ferroelectrics in In₂Se₃ and other III₂-VI₃ van der Waals materials. *Nat. Commun.* 8, 14956 (2017).
+2. Nord, M. et al. Atomap: a new software tool for the automated analysis of atomic resolution images using two-dimensional Gaussian fitting. *Adv. Struct. Chem. Imaging* 3, 9 (2017).
 3. Madsen, J. & Susi, T. The abTEM code: transmission electron microscopy from first principles. *Open Res. Eur.* 1, 24 (2021).
-4. Ding, W. et al. Prediction of intrinsic two-dimensional ferroelectrics in In₂Se₃ and other III₂-VI₃ van der Waals materials. *Nat. Commun.* 8, 14956 (2017).
+4. Ronneberger, O., Fischer, P. & Brox, T. U-Net: convolutional networks for biomedical image segmentation. *MICCAI 2015*, LNCS 9351, 234–241 (2015).
 5. De Backer, A. et al. StatSTEM: an efficient approach for accurate and precise model-based quantification of atomic resolution electron microscopy images. *Ultramicroscopy* 171, 104–116 (2016).
 
 ---
@@ -93,10 +99,12 @@ Dose levels used in all tables: `clean`, `N100` (<178 e/px), `N316` (178–562),
 |---|---|
 | `In2Se3_unet.py` | Main script: data loading, 3-class U-Net, training, peak finding, evaluation, plots, large-image inference |
 | `STO_unet.py` | Original SrTiO₃ script it was adapted from. Every change is listed in [`CHANGES.md`](CHANGES.md) |
-| `atomap_eval.py` | Atomap baseline (`own` = standard workflow, `oracle` = refinement started at the true positions), scored with the same code |
+| `atomap_eval.py` | Atomap baseline (`own` = standard workflow, `oracle` = ground-truth initialized), scored with the same code |
 | `compare_methods.py` | U-Net vs Atomap: bias, std, 95% CI, detection → `In2Se3_runs/results/methods_*.csv` |
 | `dist_stats.py`, `dist_sample.py` | Distance-error quantiles and samples for the box chart |
-| `figures/` | Final figures and the scripts that draw them (`make_figs.py`, `make_boxplot.py`) |
+| `figures/` | Final figures and the scripts that draw them (`make_figs.py`, `make_boxplot.py`). `fig3_outerSe_pull.png` (outer-Se shift vs dose and thickness) and `fig4_precision_vs_limit.png` (precision vs the Cramér–Rao single-column limit) are supporting figures |
+| `per_column_results/` | Per-column and per-pair errors for every image and method (U-Net CV folds and 50 nm holdout, Atomap standard workflow and ground-truth initialized), gzipped CSVs with a README |
+| `docs/summary_2page.pdf` | Two-page project summary (PDF) |
 | `jobs/` | Slurm scripts (`all.sh`, `cv.sh`, `hold50.sh`, `atomap.sh`, …) and analysis scripts (leakage tests, CRLB estimate, duplicate check, per-image figures) |
 | `In2Se3_runs/models/<run>/seed*/` | Per model: `config.json`, `split.json`, `train_log.csv`, `eval_{summary,columns,distances}.csv`, figures. Weights (`model.pt`, 30 MB each) are not in the repo |
 | `In2Se3_runs/results/` | Aggregated tables: `comparison.csv`, `cv_summary.csv`, `methods_signed.csv`, `methods_detection.csv`, `dist_*.csv` |
