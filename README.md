@@ -8,7 +8,7 @@ Yuxi Zhang¹, Zhuoyang Zou²
 ²Department of Computer Science and Engineering, The Pennsylvania State University, University Park, PA 16802, USA  
 Corresponding author: yuxi@psu.edu
 
-Two-page project summary: [`docs/summary_2page.pdf`](docs/summary_2page.pdf)
+Two-page project summary: [`docs/summary_2page.pdf`](docs/summary_2page.pdf) · Slides: [`docs/slides.pdf`](docs/slides.pdf)
 
 ## Abstract
 
@@ -65,6 +65,16 @@ Most of Atomap’s error is a systematic bias (Table 2, Figure 2): its fits pull
 
 **Figure 2.** Signed distance errors over all 1000 images. For each pair of matched columns, error = distance between the two predicted positions − distance between their true positions, measured along the layer for in-plane and along c for L1–L2 … L4–L5 and the vdW gap. Box = middle 50% of pair errors, line = mean, whiskers = 5th–95th percentile of all pairs; dots = 400 randomly sampled pairs per box (28 of the 7,200 dots, all from Atomap, lie beyond −40 to +45 pm and are not shown). Atomap shortens the outer Se–In spacings and widens the vdW gap; the U-Net stays centered on zero.
 
+### Additional figures (from the slides)
+
+![Example predictions](figures/example_predictions.jpg)
+
+**Example U-Net predictions** on images held out from training: noise-free (30 nm), moderate noise (50 nm, ≈230 e⁻ px⁻¹) and high noise (50 nm, ≈100 e⁻ px⁻¹). Circles mark the true column positions and crosses the U-Net predictions. The offset between them (<1 pm on average) is far smaller than one pixel (9.9 pm) and is not visible at this scale.
+
+![Absolute distance errors](figures/abs_error_box.jpg)
+
+**Absolute distance errors** over all 1000 images, the distribution behind Table 1. Box = 25th–75th percentile, line = mean, whiskers = 5th–95th percentile; dots = 400 randomly sampled pairs per box (34 of 7,200 dots beyond the axis range are not shown).
+
 ## Limitations and outlook
 
 This proof of concept uses a single defect-free simulated structure. The U-Net’s precision, up to 18× below the single-column Cramér–Rao estimate, and the correlated errors of neighboring columns (r = 0.48) suggest that it exploits the rigid lattice, so its accuracy on other structures, defects and experimental images is not yet established. Atomap used its default single-Gaussian refinement; joint fitting of neighboring columns [5] may reduce its bias. Once validated on experimental images, U-Net localization could enable unbiased picometer-scale mapping of polarization and strain in vdW ferroelectrics. Our open code, trained models and test set could also serve as a benchmark against which new column-localization methods for QL materials can be tested.
@@ -104,7 +114,7 @@ Dose levels used in all tables: `clean`, `N100` (<178 e/px), `N316` (178–562),
 | `dist_stats.py`, `dist_sample.py` | Distance-error quantiles and samples for the box chart |
 | `figures/` | Final figures and the scripts that draw them (`make_figs.py`, `make_boxplot.py`). `fig3_outerSe_pull.png` (outer-Se shift vs dose and thickness) and `fig4_precision_vs_limit.png` (precision vs the Cramér–Rao single-column limit) are supporting figures |
 | `per_column_results/` | Per-column and per-pair errors for every image and method (U-Net CV folds and 50 nm holdout, Atomap standard workflow and ground-truth initialized), gzipped CSVs with a README |
-| `docs/summary_2page.pdf` | Two-page project summary (PDF) |
+| `docs/summary_2page.pdf`, `docs/slides.pdf` | Two-page project summary and presentation slides (PDF) |
 | `jobs/` | Slurm scripts (`all.sh`, `cv.sh`, `hold50.sh`, `atomap.sh`, …) and analysis scripts (leakage tests, CRLB estimate, duplicate check, per-image figures) |
 | `In2Se3_runs/models/<run>/seed*/` | Per model: `config.json`, `split.json`, `train_log.csv`, `eval_{summary,columns,distances}.csv`, figures. Weights (`model.pt`, 30 MB each) are not in the repo |
 | `In2Se3_runs/results/` | Aggregated tables: `comparison.csv`, `cv_summary.csv`, `methods_signed.csv`, `methods_detection.csv`, `dist_*.csv` |
